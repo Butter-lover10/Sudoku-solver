@@ -1,9 +1,10 @@
 extends Control
 
 const SOLVER_TILE = preload("uid://dyr5wkt7imxwy")
-@onready var sudoku_grid: GridContainer = $sudoku_grid
-var direction = 1 # going forwards or backwards, negative num means backtracking
+@onready var grid_container: GridContainer = $grid_container
 
+var grid_data = []
+var direction = 1 # going forwards or backwards, negative num means backtracking
 var grid = [
 	[0, 0, 1, 9, 5, 7, 0, 6, 3],
 	[0, 0, 0, 8, 0, 6, 0, 7, 0],
@@ -15,9 +16,11 @@ var grid = [
 	[0, 9, 0, 7, 1, 0, 6, 0, 8],
 	[6, 7, 4, 5, 8, 3, 0, 0, 0],
 ]
+
 var test_grid
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#create_grid()
 	pass
 
 
@@ -29,10 +32,10 @@ func _process(delta: float) -> void:
 
 func is_valid(row, column, num):
 	for n in range(0,9): # stop if the test number is in the same column as the tile
-		if num == grid[n][column]:
+		if num == test_grid[n][column]:
 			return false
 	for n in range(0,9):
-		if num == grid[row][n]: # stop if the test number is in the same row as the tile
+		if num == test_grid[row][n]: # stop if the test number is in the same row as the tile
 			return false #might be able to combine row and col check, will update later
 	var square_column = (column / 3) * 3 # column location of the box
 	var square_row = (row / 3) * 3 # row location of the box
@@ -59,10 +62,6 @@ func solve(row,column):
 		return
 	print(row, column)
 	for num in range(test_grid[row][column] + 1, 10): #checks numbers from the last placed number
-		if num > 9:
-			test_grid[row][column] = 0 # if no numbers work, clear that number from the test
-			solve(row, column - 1) # backtrack to previous tile
-			return
 		if is_valid(row, column, num) == true: 
 			print("number", num)
 			test_grid[row][column] = num 
@@ -74,6 +73,19 @@ func solve(row,column):
 	direction = -1
 	test_grid[row][column] = 0 # if no numbers work, clear that number from the test
 	solve(row, column - 1) # backtrack to previous tile
+	#grid_data[row][column].get_children()[0].text = "0"
 	return
 
-	
+func create_grid():
+	grid_container.columns = 9
+	for row in range(9):
+		var row_list = []
+		for column in range(9):
+			var new_tile = SOLVER_TILE.instantiate()
+			new_tile.get_children()[0].text = str(grid[row][column])
+			grid_container.add_child(new_tile)
+			row_list.append(new_tile)
+		grid_data.append(row_list)
+		
+		
+		

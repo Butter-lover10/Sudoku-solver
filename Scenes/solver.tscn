@@ -11,12 +11,13 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_mb2lb")
 
-[node name="sudoku_grid" type="GridContainer" parent="." unique_id=2126648155]
+[node name="grid_container" type="GridContainer" parent="." unique_id=2126648155]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1693843897]
+position = Vector2(391, 222)
 
 [node name="Label" type="Label" parent="." unique_id=1249061814]
 layout_mode = 0
