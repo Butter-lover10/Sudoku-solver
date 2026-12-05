@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://r86lewntjv1m"]
+
+[ext_resource type="Script" uid="uid://bb7mi6hxxxiqy" path="res://Scripts/main_menu.gd" id="1_jjgbg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
+bg_color = Color(0.34281877, 0.63602394, 0.81367826, 1)
+
+[node name="main" type="Control" unique_id=857336434]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jjgbg")
+
+[node name="backround" type="Panel" parent="." unique_id=1751435810]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrivr")
+
+[node name="solve_button" type="Button" parent="." unique_id=1240029760]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2825521
+anchor_top = 0.4976852
+anchor_right = 0.2825521
+anchor_bottom = 0.4976852
+offset_left = -225.5
+offset_top = -249.5
+offset_right = -125.5
+offset_bottom = -199.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+text = "solve
+"
+metadata/_edit_use_anchors_ = true
+
+[node name="create_button" type="Button" parent="." unique_id=962311855]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.2825521
+anchor_top = 0.32175925
+anchor_right = 0.2825521
+anchor_bottom = 0.32175925
+offset_left = -225.5
+offset_top = 141.5
+offset_right = -125.5
+offset_bottom = 191.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+text = "create"
+metadata/_edit_use_anchors_ = true
+
+[node name="grid_size" type="LineEdit" parent="." unique_id=1709980182]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6998681
+anchor_top = 0.2097963
+anchor_right = 0.8248681
+anchor_bottom = 0.4011482
+offset_left = -31.248047
+offset_top = 14.052002
+offset_right = -139.24805
+offset_bottom = -78.944016
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+theme_override_constants/minimum_character_width = 1
+placeholder_text = "9999"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="grid_size" unique_id=398395451]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.5
+offset_top = -40.5
+offset_right = 33.5
+offset_bottom = -17.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Grid size"
+
+[node name="grid_width" type="LineEdit" parent="." unique_id=1994057574]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.6924393
+anchor_top = 0.535
+anchor_right = 0.75100005
+anchor_bottom = 0.65500003
+offset_left = -72.69006
+offset_top = 103.31998
+offset_right = -113.15204
+offset_bottom = 56.559967
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+theme_override_constants/minimum_character_width = 0
+placeholder_text = "99"
+
+[node name="Label" type="Label" parent="grid_width" unique_id=1100220189]
+layout_mode = 0
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 100.0
+offset_bottom = -2.0
+text = "Box Dimensions"
+
+[node name="grid_height" type="LineEdit" parent="." unique_id=2094015287]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8
+anchor_top = 0.54
+anchor_right = 0.859
+anchor_bottom = 0.66
+offset_left = -6.6000366
+offset_top = 100.07999
+offset_right = -47.568054
+offset_bottom = 53.319977
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+theme_override_constants/minimum_character_width = 1
+placeholder_text = "99"
+
+[node name="Label" type="Label" parent="grid_height" unique_id=286866668]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -28.5
+offset_top = -11.5
+offset_right = 11.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "x"
+
+[connection signal="pressed" from="solve_button" to="." method="_on_solve_button_pressed"]
+[connection signal="pressed" from="create_button" to="." method="_on_create_button_pressed"]

@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://dyr5wkt7imxwy"]
+
+[ext_resource type="Script" uid="uid://bhj4ug2pu3sav" path="res://Scripts/solver_tile.gd" id="1_ylrun"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
+bg_color = Color(0.105882354, 0.06666667, 0.18431373, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.015686275, 0.011764706, 0.03137255, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_13qdw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_b1lj4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njqwk"]
+bg_color = Color(0.59354645, 0.502922, 0.7858925, 1)
+
+[node name="solver_tile" type="Panel" unique_id=879951223]
+custom_minimum_size = Vector2(40, 40)
+anchors_preset = -1
+anchor_right = 0.035
+anchor_bottom = 0.062000003
+offset_right = -0.3199997
+offset_bottom = -0.1760025
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrivr")
+script = ExtResource("1_ylrun")
+
+[node name="tile_text" type="LineEdit" parent="." unique_id=1273463031]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/minimum_character_width = 0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_13qdw")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_b1lj4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_njqwk")
+alignment = 1
