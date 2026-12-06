@@ -6,7 +6,7 @@ extends Control
 
 
 func _on_solve_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/solver.tscn")
+	get_tree().change_scene_to_file("res://Scenes/solver_v2.tscn")
 
 
 func _on_create_button_pressed() -> void:

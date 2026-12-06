@@ -42,7 +42,7 @@ func is_valid(puzzle,row, column, num):
 	return true 
 
 func solve(row,column):
-	await get_tree().create_timer(0.00001).timeout
+	await get_tree().create_timer(0.001).timeout
 	# "stepper", if the function is a the end of the column, goes to the next sequential column instead of breaking
 	if column >= 9:
 		row += 1
