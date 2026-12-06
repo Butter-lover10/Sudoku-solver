@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bhj4ug2pu3sav" path="res://Scripts/solver_tile.gd" id="1_ylrun"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
-bg_color = Color(0.105882354, 0.06666667, 0.18431373, 1)
+bg_color = Color(1, 1, 1, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -45,3 +45,9 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_13qdw")
 theme_override_styles/read_only = SubResource("StyleBoxEmpty_b1lj4")
 theme_override_styles/focus = SubResource("StyleBoxFlat_njqwk")
 alignment = 1
+max_length = 1
+select_all_on_focus = true
+
+[connection signal="focus_entered" from="tile_text" to="." method="_on_tile_text_focus_entered"]
+[connection signal="focus_exited" from="tile_text" to="." method="_on_tile_text_focus_exited"]
+[connection signal="text_changed" from="tile_text" to="." method="_on_tile_text_text_changed"]

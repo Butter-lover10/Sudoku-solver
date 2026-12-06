@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://kt7nkgokl83h"]
 
 [ext_resource type="Script" uid="uid://c0ex4lvnroyv0" path="res://Scripts/solver.gd" id="1_mb2lb"]
+[ext_resource type="Script" uid="uid://bcgvq0qmrbfoe" path="res://Scripts/solver_scene.gd" id="2_jso0i"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13qdw"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
 
 [node name="Control" type="Control" unique_id=1907418219]
 layout_mode = 3
@@ -15,12 +24,25 @@ script = ExtResource("1_mb2lb")
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1693843897]
 position = Vector2(391, 222)
+script = ExtResource("2_jso0i")
 
-[node name="Label" type="Label" parent="." unique_id=1249061814]
+[node name="box_container" type="GridContainer" parent="." unique_id=471469614]
 layout_mode = 0
-offset_right = 19.0
-offset_bottom = 23.0
-text = "12"
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 0
+
+[node name="box" type="Panel" parent="." unique_id=1979018693]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 120.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_13qdw")
