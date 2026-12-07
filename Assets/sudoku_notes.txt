@@ -1,0 +1,58 @@
+solver techniques at sudokly.com or sudokuoftheday.com
+
+NOTE: UNLESS SPECIFIED ROW CAN MEAN COLUMN OR ROW, IT IS SHORTENNED FOR BREVITY
+	AREA CAN BE A ROW, COLUMN, OR BOX, AREAS REFER TO ALL
+	ROW IS JUST COLUMN OR ROW
+
+SUDOKU METHODS:
+	
+Hidden singles:
+	if a pencilled number only appears once in an area once, 
+	that number can be penned in, no matter what else is in the pencil
+	should be used frequently-ish, perhaps after a complete once over by any method?
+	
+Single candidates:
+	less so a method, more a rule.
+	if a method is a single/pen (same thing, means just one number):
+		you can remove that number from every pencil in it's areas
+	should be used on setup, and everytime another method succesfully changes some pencils
+
+Naked pairs
+Naked triplets
+Hidden pairs
+Hidden triplets
+(maybe can make a func for just naked/hidden subset?)
+Pointing pairs:
+	pointing triples work the exact same,as long as it's at least 2
+	if the only two instances of a pencilled number in a box make a line:
+		that number is in that box of that row, eliminate that number from every pencil outside of the box in that row
+Box line reduction:
+	inverse of pointing pairs
+	if a box has 
+(I wonder if pointing pairs and box line work outside of 9x9?)
+
+progress notes:
+	instead of true and false for the is_column, change it to a state machine
+	eg, call it with 1,2,3 where 1 would trigger row, 2 would trigger column and 3 would trigger boxes
+	
+	instead of doing it in order, consider candidate lines to be the "checker"/finisher of a certain method
+	eg, instead of (candidate row for every tile). (pointers for every row) (box line for every row) etc.
+	do initial candidate row, then (pointers for every row), (candidate for every tile), (box_line for every row) (candidate for every tile)
+	this should be faster, at least in theory
+	could potentialy also consider: (pointers, candidate for every tile), (box_line, candidate for every tile)
+	okay after consideration try:
+		(pointers for a row) (candidate for same row),
+		use pointers on only changed numbers, so even better, only run if the pointers change something
+		this should optimize stuff
+
+V1: heh, ultrakill reference
+	used backtracking, no methods
+
+V2:
+	completed methods:
+		candidate
+		hidden singles
+
+V_3:
+	completed methods:
+		none

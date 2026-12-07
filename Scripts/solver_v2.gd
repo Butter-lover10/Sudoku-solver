@@ -1,6 +1,12 @@
 extends Control
 
-
+# THIS VERSION IS OUTDATED
+# I have learned a great deal about sudoku methods during this
+# I believe I can re-do these things much more efficiently
+# I have moved on to solver_v3, and create a text file(sudoku_notes.txt) where I keep notes on how methods work, psuedocode for them
+# and other misc notes on this project :3
+# I also decided to keep it as just a script until my solver is definitively working
+# AND THEN i will add graphics
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("solve"):
 		init_list()
@@ -27,7 +33,6 @@ var puzzle = [
 
 
 var loop_count = 0
-var boxes = []
 var listed_grid = []
 
 func init_list():
@@ -42,17 +47,7 @@ func init_list():
 					pencil_nums.append(num)
 				row_list.append(pencil_nums)
 		listed_grid.append(row_list)
-	init_boxes()
 
-func init_boxes():
-	pass
-	for width in range(0,8,3):
-		for depth in range(0,8,3):
-			var list = []
-			for row in range(0 + width, 3 + width):
-				for column in range(0 + depth,3 + depth):
-					list.append(listed_grid[row][column])
-			boxes.append(list)
 
 func main_solver():
 	for row in range(0, 9):
@@ -99,7 +94,6 @@ func single_candidate(array,row,column,is_column):
 		for pen in len(pen_list):
 			pencil_list[pencil].erase(pen_list[pen]) #remove every confirmed number from the zero options
 			#in the grid, row, or column
-
 
 func hidden_singles(array,row,column,is_column):
 	var unique_singles = []

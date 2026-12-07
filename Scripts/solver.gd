@@ -1,5 +1,9 @@
 extends Control
 
+
+# THIS IS OUTDATED
+# this function works on any sudoku, however it take a long time due to brute forcing it
+# I have moved on to solver_v2 where I am attempting to apply proper sudoku solving methods for better speed
 const SOLVER_TILE = preload("uid://dyr5wkt7imxwy")
 @onready var grid_container: GridContainer = $grid_container
 @onready var box_container: GridContainer = $box_container
