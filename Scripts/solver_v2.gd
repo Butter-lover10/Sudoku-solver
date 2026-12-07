@@ -61,9 +61,6 @@ func main_solver():
 	for row in range(0,9):
 		for column in range(0,9):
 			hidden_single_runner(row,column)
-	for row in range(0, 9):
-		for column in range(0, 9):
-			single_candidate_runner(row, column)
 	print(listed_grid)
 
 func single_candidate_runner(row, column):
