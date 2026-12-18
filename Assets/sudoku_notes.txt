@@ -1,10 +1,14 @@
-solver techniques at sudokly.com or sudokuoftheday.com
+solver techniques at sudokly.com, sudokuoftheday.com and sudokuwiki.org
 
-NOTE: UNLESS SPECIFIED ROW CAN MEAN COLUMN OR ROW, IT IS SHORTENNED FOR BREVITY
-	AREA CAN BE A ROW, COLUMN, OR BOX, AREAS REFER TO ALL
+NOTE: UNLESS SPECIFIED ROW CAN MEAN COLUMN OR ROW, IT IS SHORTENNED FOR BREVITY, ALSO REFERRED TO AS LINE
+	AREA CAN BE A ROW, COLUMN, OR BOX, AREAS REFER TO ALL, ALSO REFERRED TO AS UNIT
 	ROW IS JUST COLUMN OR ROW
-
+	CELL/TILE means a 1x1, the little box that contains pencil marks and eventually a single solution
+	
 SUDOKU METHODS:
+Naked singles:
+	if a pencil marked tile only contains one number among the pencil marks, 
+	that number can be penned in
 	
 Hidden singles:
 	if a pencilled number only appears once in an area once, 
@@ -17,20 +21,198 @@ Single candidates:
 		you can remove that number from every pencil in it's areas
 	should be used on setup, and everytime another method succesfully changes some pencils
 
-Naked pairs
-Naked triplets
-Hidden pairs
-Hidden triplets
-(maybe can make a func for just naked/hidden subset?)
-Pointing pairs:
-	pointing triples work the exact same,as long as it's at least 2
-	if the only two instances of a pencilled number in a box make a line:
-		that number is in that box of that row, eliminate that number from every pencil outside of the box in that row
-Box line reduction:
-	inverse of pointing pairs
-	if a box has 
-(I wonder if pointing pairs and box line work outside of 9x9?)
+Naked sets:
+	these work up to 4, for a 9x9 grid atleast, might change with grid size
+	it's easier to start by explaining triple sets as an example
+	if an area contains 3 tiles, where the pencils of the tiles are exaclty 3 unique numbers
+	then you can remove those three numbers from every other pencil in the area
+	examples of naked triples:
+		{1,4,5} {1,4,5} {1,4,5}
+		{1,5} {1,4} {4,5} - three sets, three unique numbers
+	for naked sets of any size 's' it works the same, as long as it is 's' number of uniques in 's' number of sets
+	this also mean's that naked singles are technically a naked set, so I may decide to just have a naked set function
+	instead of a naked single and naked set function
+	examples:
+		{1,2}{2,1} - naked double
+		{1,4,5} {1,4} {1,4} - this is *technically* a naked triple, however it is more importantly a naked double
+		so if you solve the double first you then have a naked single.
+	therefor, my plan will be to go through starting at naked singles, once they stop changing numbers, go to doubles
+	once doubles stop changing, go to triples etc.
+	for naked singles on a grid of size n, they will only be unique up to n/2 (rounded down)
+	eg:
+		9x9 grid, will have up to a naked quad
+		16x16 grid will have up to a naked octet
+		6x6 grid will have up to a naked triple
+	when to use:
+		naked set's are common, check for them on the initial creation, 
+		work with them in ascending order
+		eg. run hidden singles until no more are found, 
+	
+Hidden sets:
+	similar to naked sets
+	if in a given area, a unique number only shows in one tile it is a hidden single and must be penned in
+	however, if you have more than one unique number, and the amount of tile's they are spread between are
+	equal to the amount of numbers, then you know that among those tiles, there must be those specific numbers
+	so you can eliminate any other pencilmarks in those tiles
+	examples:
+		{1,2,5,6,4}, {7,9,5,2} - if 5 and 2 only appear in those two tiles
+		you can reduce it to {5,2} {5,2} - naked double
+		IMPORTANT:
+			if you find 5 and 2 within any other tile in that given area, it is not a hidden set
 
+
+intersection removals:
+	these are similar method's, so I have grouped them together
+	they should also be run together
+	
+	Pointing pairs:
+		if the only instances of a pencilled number form a line, then we know that the number must be in that box, and that line
+		therefore, if that number occurs along that line in any of the other boxes, we can eliminate it
+	
+	Box line reduction:
+		inverse of pointing pairs
+		if a box has the only instances of a number/pencil in a line, you can remove that number from every pencil in the box
+		examples:
+			the top row of a box is {1,2,3} {4,2} {5,6,7,8}
+			the number 2 appears in a line here.
+			If the number two is not pencilled in any of the tiles that align with the boxes row
+			(so the top row of the side-adjacent boxes)
+			then we know that the number 2 must be in either {1,2,3} pr {4,2}
+			therefore, if the number 2 is in any of the pencilled tiles within that box besides those two tiles
+			we can erase it
+	these are very similar, so we can combine the function ideally
+	
+	theoretical combined function:
+	(this method will describe process for rows, it should be repeated along columns after)
+	go through every row.
+	for each row:
+		if a pencilled number appears more than once:
+			check if all the instances of that number are confined within a box
+			if they are, then that means we can do a box line reduction
+				remove instances of that number from every tile in the box except for the tiles in said row
+			if the instances are not within all in one box
+				check if any of the instances are within the same box
+				if they are, check if that number is in any other tiles in the box
+				if it isn't:
+					we have pointing pairs, erase all other instances of number in row outside of box
+				if it is:
+					inconclusive, check other instances for grouping
+				once an elimination has been made, or all the instances have been checked
+				return
+
+
+x-wings:
+	if there are only two candidates for a number in a row and the two candidates also exist in the same row location
+	but a different column, then we can eliminate those candidates from all other pencils in the two rows
+GENERALIZED EXPRESSION:
+	(thank you sudokuwiki.org for this lol)
+	when there are only two candidates for a number in two seperate areas of the same kind
+	and these two candidates are also in two other areas of the same kind
+	you can eliminate all candidates of that number from every other pencil in the latter area
+	examples:
+		if you have only two 9's in a row, and only two 9's in a second row
+		and two boxes split the 9's so that it seperates them via the row
+		then we can remove any 9's penciled in the two boxes
+	NOTE: this *could* make intersection removal reduntant, however i'm not sure.
+	implement both and remove intersection if it is unneccessary
+Swordfish:
+	swordfish is essentially a 3x3 X-wing.
+	the difference with swordfish is that it does not have to be exactly 3 candidates per row 
+	if you have three columns, each with 3 or less instances of a candidate
+	and among those three columns, all of the candidates are within 3 rows
+	you can eliminate all instances of that candidate along those three rows outside of the ones in said columns
+jellyfish:
+	jellyfish is essentially a 4x4 x-wing/swordfish
+	similar properties to swordfish
+	if we have four rows, and a candidate among those four rows is exclusively found  within four columns
+	we can eliminate any other instances of that candidate from those four columns.
+NOTE: It would probably be easy to combine x-wing, swordfish, and jellyfish into one method
+assuming this pattern would repeat with 5x5, 6x6 etc. on larger grids, it would also making scaling it up easier
+
+3D 3D MEDUSA:
+	oh boy, here we go. First properly advanced technique
+	3D medusa is an extension of simple colouring, however due to it being a direct improvement
+	I have decided to omit simple colouring and instead explain everything here.
+	just to clarify. A bivalue cell is a cell (pencilmark) that contains only two possible candidates
+	a bilocation candidate is a candidate that only appears in two cells in an area
+	with a bilocation candidate we know that one of those two cells must be the number
+	3d medusa uses a logic path to make eliminations based on this
+	to start. Find either a bivalue or bilocation (will be shortened to bival and biloc from now on) cell
+	"color" (sort in some way) the two candidates seperately, for the example I will use green and blue
+	(If it is a bival, then one candidate will be green, the other blue)
+	(if it is biloc, then one of the bilocated candidates will become green, and the other blue)
+	now we can start making the web
+	if there is another bival/biloc attached to said cell, then you can color that similarly
+	make sure that if one candidate is green, the other must be blue.
+	continue this chain until you run out of bivals/bilocs
+	now we have a net of candidates, and because of how we created it, we know that either all of green is a solution
+	or all of blue.
+	now we can start on the fun part. there are multiple rules and contradidictions that can determine which colour is a solution
+	
+	COLOUR DISPROVING METHODS:
+		these methods can prove/disprove an entire colour, as such they should be used first
+		RULE 1, twice in a cell:
+			if the same colour appears twice in a celL (as in two candidates in the cell have that colour)
+			then we know that those colours cannot be the solution, as you can only have one solution in a cell
+			therefore: all candidates of said colour can be eliminated from the board
+			AND all candidates of the other colour can be penned in, as they are solutions!
+		RULE 2, twice in a unit:
+			if a number 'x' appears in the same unit more than once, and the instances share a colour (e.g. two green 7's)
+			then we can determine that said colour (green) cannot be the solution
+			remove all green numbers and pen all blue numbers
+		RULE 6, cell emptied by colour:
+			look at any cell that has no coloured candidates in it (check all)
+			if all of it's candidates can see an identical candidate in the same colour
+			then that colour can be disproven
+			(because if it were the solution, we would have an empty cell)
+		RULE 7, one colour empties a unit:
+			if all of the instances of a number 'x' can see another candidate of number 'x'
+			and all of those candidates are the same colour
+			we can disprove that colour
+			(because if it were true, you would be missing a number in your area)
+	OTHER ELIMINATION METHODS:
+		if you are unable to prove/disprove a colour, the net can often still be used to eliminate a few candidates
+		these should be run only after it is confirmed that you cannot prove or disprove a number
+		RULE 3, two colours in a cell:
+			if both colours appear in one cell, because we know the solution must be one of those two colours
+			we can eliminate any other candidate in that cell.
+			This rule is irrelevent if you are able to disprove one colour entirely
+			it ,should be used last, if you cannot disprove a colour
+		RULE 4 two colours "elsewhere":
+			if an uncolours candidate 'x' can be seen by a candidate 'x' of each colour
+			then we can eliminate the uncoloured candidate
+			(because either way, that candidate would eventually have an identical penned in candidate, so it would be elimiated)
+		RULE 5, two colours unit + cell:
+			if an uncoloured candidate can be seen by an identical coloureed candidate
+			and a candidate of the opposite colour is in the same cell
+			it can be eliminated
+	SPECIAL, RULE 8?
+	this rule was not on the wiki and is of my own invention, so it may not work lol
+	because we know that either all greens are solutions, or all blues are solutions,
+	then if, later on in the puzzle, one of the candidates in the net get's proven to be true/false
+	(either it get's eliminated as a candidate, another candidate is shown to be the solution of that cell, or it is the solution)
+	we then know that every other candidate in that colour is true/false and go through the typical proven/disproven route
+	this could be very useful, but it may be tricky to hold onto old nets and check them constantly
+	perhaps add a cap to the maximum number of nets possible?
+	if you used this technique (will call this method "net layering" for now, just so I can seperate it from medusa)
+	you could go even further, and layer nets together.
+	e.g. a candidate is within multiple nets, if one of those net's gets proven/disproven that candidate is then proven/disproven
+	and as such the other net's that the candidate is in can be proven/disproven
+	setting off a chain reaction that could become very strong
+
+NET LAYERING:
+	when you are done with your medusa net, if you weren't able to prove/disprove anything, store it instead of deleting it
+	(up to a limit probably lol)
+	from my small testing there is no conflict between different nets being on the same tile
+	however they can still interact, here are some scenarios of what could happen:
+	#1, a colour is proven, and one of the cells it is in also contains a candidate in a different net:
+		we've just proven one of the colours of that other net to be false
+		therefore we can clean the whole net! (clean meaning: all colours of the proven colour are penned in, every other colour is eliminated)
+	#2 a candidate is proven, and it is within one or more nets:
+		if a candidate is proven to be true, and it is within a net
+		we can prove that the whole colour is true and clean that whole net
+		this also means we can theoretically have a candidate within multiple nets
+		
 progress notes:
 	instead of true and false for the is_column, change it to a state machine
 	eg, call it with 1,2,3 where 1 would trigger row, 2 would trigger column and 3 would trigger boxes
@@ -45,6 +227,9 @@ progress notes:
 		use pointers on only changed numbers, so even better, only run if the pointers change something
 		this should optimize stuff
 
+main method idea:
+	start with an initial candidate check to set up grid.
+	run through 
 V1: heh, ultrakill reference
 	used backtracking, no methods
 
@@ -52,7 +237,14 @@ V2:
 	completed methods:
 		candidate
 		hidden singles
+	once I started struggling here, i decided to make this notes file for keeping track of things
+	also maybe somebody in the future will find this helpful. (Hi person reading this!!!)
 
 V_3:
+	planning notes:
+		this time, instead of keeping a naked single in an array, remove it to signal that it is penned
+		eg. instead of a row with 2,3, and a pencilmark containing 5 and 6 looking like [[2],[3],[5,6]]
+		it would look like [2,3,[5,6]]
+		then i can check if the type is an array to indicate if it's a pencilmark or not
 	completed methods:
 		none

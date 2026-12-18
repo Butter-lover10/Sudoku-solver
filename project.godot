@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="sudoku_solver"
-run/main_scene="uid://r86lewntjv1m"
+run/main_scene="uid://chp5l427d3y8p"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
